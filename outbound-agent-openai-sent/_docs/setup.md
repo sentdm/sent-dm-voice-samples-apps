@@ -83,7 +83,7 @@ If only one of the two variables is set, the server ignores both. It writes a wa
 4. It selects the number that Sent marks as `default_for_app_calls`. If there is no default, it selects the first active number.
 5. If an earlier run left a routing backup, the server restores that number's callback first.
 
-If no number is active, the server shows an error. A number that has no callback URL yet is `INACTIVE` in Sent. To turn it on, set any public HTTPS callback URL on it in Sent. Then connect the keys again.
+If no number is active, the server shows an error. Enable voice on a number (or reactivate an `INACTIVE` voice number) in Sent, then connect the keys again.
 
 ## Set up the public tunnel
 
@@ -283,7 +283,7 @@ The port must be from 1024 to 65535.
 | Problem | Cause | Fix |
 | --- | --- | --- |
 | `No active voice numbers on this Sent key` | The account has no active voice number, or the key scope is too small. | Turn on voice for a number in Sent. Check the API key. |
-| `… is waiting for a first callback URL` | The number has no callback URL, so it is `INACTIVE`. | Set any public HTTPS callback URL on the number in Sent. Then connect the keys again. |
+| `… is waiting for a first callback URL` | The number is `INACTIVE` in Sent. | Activate the voice number (or set a callback URL on it) in Sent, then connect the keys again. |
 | `OpenAI key check failed (401)` | The OpenAI key is not correct. | Use a direct OpenAI API key. |
 | `Notification permission is required…` | The browser blocked notifications. | Allow notifications for `localhost:3000` in the browser settings. |
 | `ngrok needs an authtoken…` | The app found no ngrok authtoken. | Set `NGROK_AUTHTOKEN`, or set `TUNNEL_PROVIDER=cloudflare`. Start the server again. |

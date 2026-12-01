@@ -57,9 +57,9 @@ The app opens the voice session first, then asks Sent to dial. When the person a
 
 Click **Stop & restore routing** when finished, then close the terminal. **Ctrl+C** also attempts restoration.
 
-## Why outbound calls need the callback
+## Why this app uses a callback for outbound calls
 
-Sent has no REST endpoint that dials a phone for you. The browser asks for a call with the SDK's `connect({ to })`, and Sent then asks the **selected number's callback URL** what to ring:
+Sent has no REST endpoint that dials a phone for you. The browser asks for a call with the SDK's `connect({ to })`. On a number without a callback URL, Sent connects app-originated calls straight to what they dial; when a callback URL is set, Sent asks the **selected number's callback URL** what to ring:
 
 ```text
 Dashboard: Call +14155551234

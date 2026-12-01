@@ -22,7 +22,7 @@ Sent does five jobs in each call:
 4. Sent carries the call audio between the phone and the browser. The SDK uses WebRTC for this.
 5. Sent keeps a call record. It can also send `call` webhooks.
 
-Sent has no REST endpoint that dials a phone for you. A call always starts from an app user, and your callback decides what rings.
+Sent has no REST endpoint that dials a phone for you. A call always starts from an app user, and when a callback URL is set on the number, your callback decides what rings (without a callback URL, app-originated calls connect straight to what they dial).
 
 The app uses Sent through two paths:
 
@@ -157,7 +157,7 @@ Sent gives the callback 2.5 seconds for each attempt, and makes 2 attempts. The 
 | `200` with `reject` | The call ends as `FAILED`, reason `rejected`. |
 | `400` or `401` | The call ends as `FAILED`, reason `rejected`. Sent does not retry. |
 | No answer in 2.5 s, two times | The call ends as `FAILED`, reason `callback_timeout`. |
-| The number has no callback URL | The call ends as `FAILED`, reason `callback_not_configured`. |
+| The number has no callback URL | Inbound calls end as `FAILED`, reason `callback_not_configured`. App-originated calls connect straight to the number they dial. |
 
 Sent can also refuse a call before it asks the question. It does this when your balance is zero or less (`insufficient_balance`), or when Sent does not allow calls to the country of the number (`destination_blocked`).
 
