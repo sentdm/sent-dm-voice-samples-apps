@@ -1,6 +1,6 @@
-# Sent.DM Voice Samples
+# Sent Voice API samples
 
-Runnable sample apps for building voice experiences with [Sent](https://sent.dm). Each sample is self-contained in its own folder with its own setup guide.
+Runnable sample apps for building voice experiences with Sent. Each sample is self-contained in its own folder with its own setup guide. Also see the [voice SDKs](https://docs.sent.dm/sdks/voice) and the [voice agent docs](https://docs.sent.dm/start/guides/voice-agents).
 
 ## Samples
 
